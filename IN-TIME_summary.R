@@ -67,8 +67,7 @@ dat_n <- readr::read_csv("IN-TIME_Open_global_insect_timeseries.csv", col_types 
   taxon_certainty = col_character(),
   taxon_name_entered = col_character(),
   taxon_name_in_source = col_character(),
-  taxonomy_notes = col_character()
-))
+  taxonomy_notes = col_character()))
 
 # biogeographic realms for Olson
 realms <- sf::read_sf("data/realms.shp")
@@ -593,7 +592,7 @@ p_comb_spatial <- cowplot::plot_grid(
                      p_ts_realm, nrow = 2, labels = c("b", "c")), ncol = 2, rel_widths = c(1, 0.3), labels = c("a", "")) +
   theme(plot.background = ggplot2::element_rect(fill = "white", colour = "white"))
 
-cowplot::save_plot("outputs/Fig_2_spatial_comb.png", p_comb_spatial, base_width = 9, base_height = 4, dpi = 600)
+ggplot2::ggsave("outputs/Fig_2_spatial_comb.pdf", plot = p_comb_spatial, width = 9, height = 4, units = "in", dpi = 600)
 
 #### Fig 3 - treemap families ####
 
@@ -704,7 +703,7 @@ p_tree_comb <- cowplot::plot_grid(
   nrow = 2, rel_heights = c(1, 0.6), labels = c("", "b")) +
   theme(plot.background = ggplot2::element_rect(fill = "white", colour = "white"))
 
-cowplot::save_plot("outputs/Fig_3_tree_comb.png", p_tree_comb, base_width = 10, base_height = 10, dpi = 600)
+ggplot2::ggsave("outputs/Fig_3_tree_comb.pdf", plot = p_tree_comb, width = 10, height = 10, units = "in", dpi = 600)
 
 #### Fig 4 - taxonomic coverage ####
 
@@ -822,7 +821,7 @@ p_tax_cov_fam_fc <- ggplot(data = tax_cov_fam_sub, aes(x = log10(n_spp), y = log
 tax_cov_comb <- cowplot::plot_grid(p_tax_cov, p_tax_cov_fam_fc, ncol = 2, labels = "auto") +
   ggplot2::theme(plot.background = ggplot2::element_rect(fill = "white", colour = "white"))
 
-cowplot::save_plot("outputs/Fig_4_tax_cov_comb.png", tax_cov_comb, base_width = 9, base_height = 6, dpi = 600)
+ggplot2::ggsave("outputs/Fig_4_tax_cov_comb.pdf", plot = tax_cov_comb, width = 9, height = 6, units = "in", dpi = 600)
 
 #### Fig 5 - cumulative records, time series span, sampling occasions, sampling across years ####
 
@@ -908,7 +907,7 @@ p_comb_time <- cowplot::plot_grid(
   nrow = 3, labels = c("", "", "d"))  +
   theme(plot.background = ggplot2::element_rect(fill = "white", colour = "white"))
 
-cowplot::save_plot("outputs/Fig_5_comb_time.png", p_comb_time, base_width = 8, base_height = 14, dpi = 600)
+ggplot2::ggsave("outputs/Fig_5_comb_time.pdf", plot = p_comb_time, width = 8, height = 14, units = "in", dpi = 600)
 
 #### Fig 6 - sampling techniques ####
 
@@ -949,6 +948,5 @@ p_stacked_bar <- ggplot(ts_samp_tech, aes(x = sample_technique, y = n)) +
         plot.margin = unit(c(0.2, 0.5, 0.2, 0.5), "cm"))  +
   theme(plot.background = ggplot2::element_rect(fill = "white", colour = "white"))
 
-cowplot::save_plot("outputs/Fig_6_samp_tech.png", p_stacked_bar, base_width = 10, base_height = 6, dpi = 600)
-
+ggplot2::ggsave("outputs/Fig_6_samp_tech.pdf", plot = p_stacked_bar, width = 10, height = 6, units = "in", dpi = 600)
 
