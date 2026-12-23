@@ -62,8 +62,7 @@ dat_n <- readr::read_csv("IN-TIME_Open_global_insect_timeseries.csv", col_types 
   taxon_certainty = col_character(),
   taxon_name_entered = col_character(),
   taxon_name_in_source = col_character(),
-  taxonomy_notes = col_character()
-))
+  taxonomy_notes = col_character()))
 ```
 
 This code has been run using R version 4.4.0 - Copyright (C) 2024 The R Foundation for Statistical Computing.
